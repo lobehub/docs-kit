@@ -171,6 +171,26 @@ describe('createDocumentLinks', () => {
     expect(links?.importStatement).toBe("import { Bubble } from '@lobehub/ui/chat';");
   });
 
+  it('imports from the frontmatter importFrom over every derived package', () => {
+    const links = createDocumentLinks(
+      {
+        category: 'General',
+        description: 'Strip.',
+        importFrom: '@lobehub/ui/dashboard',
+        pathname: '/components/a2ui/metric-strip',
+        source: 'src/a2ui/MetricStrip/index.mdx',
+        subType: 'react',
+        title: 'MetricStrip',
+      },
+      { packageName: '@lobehub/ui', packageNames: { react: '@lobehub/ui/react' } },
+    );
+
+    expect(links).toMatchObject({
+      importStatement: "import { MetricStrip } from '@lobehub/ui/dashboard';",
+      npmUrl: 'https://www.npmjs.com/package/@lobehub/ui',
+    });
+  });
+
   it('omits the import statement for non-identifier titles and skips non-src documents', () => {
     expect(
       createDocumentLinks({
