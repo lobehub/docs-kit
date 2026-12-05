@@ -53,6 +53,7 @@ What it is, when to use it, and when to use something else.
 | `status` | no | `stable`, `beta`, `experimental` or `deprecated`. Stored as search metadata and listed in the page's agent markdown |
 | `since` | no | Version string, listed in the page's agent markdown |
 | `route` | no | Overrides the URL. Component pages must stay under `/components/` |
+| `importFrom` | no | Module the header's `import { Title }` line imports from, for a page documenting an export of another entry than its folder implies |
 
 Any other field, such as dumi's `group`, `nav` or `hero`, is ignored. The [Callout page](/components/callout) sets `status` and `since`.
 

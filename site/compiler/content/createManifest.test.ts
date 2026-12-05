@@ -52,6 +52,24 @@ describe('content manifest', () => {
     );
   });
 
+  it('carries importFrom into the manifest and rejects a non-string value', () => {
+    const root = createProjectFixture({
+      'src/Strip/index.mdx':
+        "---\ntitle: Strip\ndescription: A strip.\ncategory: General\nimportFrom: '@lobehub/ui/dashboard'\n---\n",
+    });
+    expect(createManifestWithRepositoryConfig(root).documents[0]).toMatchObject({
+      importFrom: '@lobehub/ui/dashboard',
+    });
+
+    const invalidRoot = createProjectFixture({
+      'src/Strip/index.mdx':
+        '---\ntitle: Strip\ndescription: A strip.\ncategory: General\nimportFrom: 3\n---\n',
+    });
+    expect(() => createManifestWithRepositoryConfig(invalidRoot)).toThrow(
+      /field "importFrom" must be a non-empty string/,
+    );
+  });
+
   it('reports every invalid field in one actionable diagnostic set', () => {
     expect(() =>
       createManifestWithRepositoryConfig(path.resolve(fixtureRoot, 'invalid.mdx')),

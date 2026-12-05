@@ -5,6 +5,7 @@ export type DocumentStatus = 'stable' | 'beta' | 'experimental' | 'deprecated';
 export interface ContentFrontmatter {
   category?: string;
   description: string;
+  importFrom?: string;
   order?: number;
   route?: string;
   since?: string;

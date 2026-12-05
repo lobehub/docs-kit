@@ -79,6 +79,7 @@ export function createDocumentLinks(
     ? `@lobehub/ui/${namespace}`
     : '@lobehub/ui';
   const packageName =
+    document.importFrom ??
     (document.subType ? apiHeader?.packageNames?.[document.subType] : undefined) ??
     apiHeader?.packageName ??
     defaultPackageName;

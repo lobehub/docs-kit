@@ -23,7 +23,7 @@ const readRequiredString = (
 
 const readOptionalString = (
   record: Record<string, unknown>,
-  field: 'category' | 'route' | 'since',
+  field: 'category' | 'importFrom' | 'route' | 'since',
   diagnostics: string[],
 ): string | undefined => {
   const value = record[field];
@@ -50,6 +50,7 @@ export function validateFrontmatter(
     diagnostics.push('missing or invalid required field "category"');
   }
 
+  const importFrom = readOptionalString(value, 'importFrom', diagnostics);
   const route = readOptionalString(value, 'route', diagnostics);
 
   const since = readOptionalString(value, 'since', diagnostics);
@@ -73,6 +74,7 @@ export function validateFrontmatter(
     frontmatter: {
       ...(category ? { category } : {}),
       description,
+      ...(importFrom ? { importFrom } : {}),
       ...(typeof order === 'number' ? { order } : {}),
       ...(route ? { route } : {}),
       ...(since ? { since } : {}),
