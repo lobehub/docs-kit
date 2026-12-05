@@ -2,6 +2,13 @@
 
 # Changelog
 
+# [6.5.0](https://github.com/lobehub/docs-kit/compare/v6.4.1...v6.5.0) (2026-12-05)
+
+
+### ✨ Features
+
+* **frontmatter**: Add importFrom to set the header import module ([41e22d7](https://github.com/lobehub/docs-kit/commit/41e22d7))
+
 ## [6.4.1](https://github.com/lobehub/docs-kit/compare/v6.4.0...v6.4.1) (2026-11-09)
 
 
